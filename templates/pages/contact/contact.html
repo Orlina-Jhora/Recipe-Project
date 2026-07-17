@@ -1,0 +1,96 @@
+{% extends 'layout/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<h1>{{ title }}</h1>
+
+<section id="contact" class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2>Contact Me</h2>
+            <hr class="w-25 mx-auto">
+        </div>
+
+        <div class="row">
+
+            <!-- Contact Form -->
+            <div class="col-lg-6">
+
+                <form method="POST" action="{% url 'recipe_app:submitContact' %}">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <input type="text" class="form-control" name="your_name" placeholder="Your Name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="email" class="form-control" name="email" placeholder="Email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="text" class="form-control" name="subject" placeholder="Subject" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <textarea class="form-control" name="message" rows="5" placeholder="Message"
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Submit
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Contact Information -->
+            <div class="col-lg-6 mt-4 mt-lg-0">
+
+                <div class="card shadow">
+
+                    <div class="card-body">
+
+                        <h4>Get in Touch</h4>
+
+                        <p>
+                            Feel free to contact me for more recipes!
+                        </p>
+
+                        <p><i class="bi bi-envelope-fill"></i> {{ contact_info.email }}</p>
+                        <p><i class="bi bi-phone-fill"></i> {{ contact_info.phone }}</p>
+                        <p><i class="bi bi-geo-alt-fill"></i> {{ contact_info.address }}</p>
+
+                        <hr>
+
+                        <div class="fs-3">
+                            <a href="#" class="text-dark me-3">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="#" class="text-dark me-3">
+                                <i class="bi bi-github"></i>
+                            </a>
+                            <a href="#" class="text-dark me-3">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-dark">
+                                <i class="bi bi-twitter-x"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

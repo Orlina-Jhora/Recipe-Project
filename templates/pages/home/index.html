@@ -1,0 +1,123 @@
+{% extends "layout/base.html" %}
+
+{% load static %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/homestyle.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h1>{{ title }}</h1>
+
+<!-- Hero -->
+<div class="bg-light text-center py-5">
+    <div class="container">
+
+        {% if hero.image %}
+            <img src="{{ hero.image.url }}" class="img-fluid mb-4" style="max-height:300px;">
+        {% endif %}
+
+        <h1 class="display-4 fw-bold">
+            {{ hero.title }}
+        </h1>
+
+        <p class="lead">
+            {{ hero.subtitle }}
+        </p>
+
+        <a href="{{ hero.button_url }}" class="btn btn-primary btn-lg">
+            {{ hero.button_text }}
+        </a>
+
+    </div>
+</div>
+
+
+<!-- Categories Section -->
+<div class="container my-5">
+
+    <h2 class="text-center mb-4">
+        Popular Categories
+    </h2>
+
+    <div class="row">
+
+        {% for category in categories %}
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card shadow-sm">
+
+                {% if category.image %}
+                    <img src="{{ category.image.url }}" class="card-img-top">
+                {% endif %}
+
+                <div class="card-body text-center">
+                    <h5>{{ category.name }}</h5>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- Featured Recipes -->
+<div class="container my-5">
+
+    <h2 class="text-center mb-4">
+        Featured Recipes
+    </h2>
+
+    <div class="row">
+
+        {% for recipe in featured_recipes %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-sm h-100">
+
+                <img src="{{ recipe.image.url }}" class="card-img-top">
+
+                <div class="card-body">
+
+                    <h5>{{ recipe.title }}</h5>
+
+                    <p>{{ recipe.description|truncatewords:20 }}</p>
+
+                    <span class="badge bg-primary">
+                        {{ recipe.category.name }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center">
+
+            <p>No featured recipes found.</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+
+{% endblock %}
